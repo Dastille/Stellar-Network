@@ -158,3 +158,63 @@ fn excerpts_need_a_header_and_match_modulo_whitespace() {
     assert!(!excerpt_contains(body, "Tier 1 | 13.0 |"));
     assert!(excerpt_body("# Source: S\n---\nx").is_err());
 }
+
+#[test]
+fn excerpt_number_is_whole() {
+    use stellar_model::docgen::excerpt_has_number;
+    assert!(excerpt_has_number(
+        "around 430,000 to 480,000 units",
+        "430,000"
+    ));
+    assert!(!excerpt_has_number(
+        "around 430,000 to 480,000 units",
+        "430"
+    ));
+    assert!(!excerpt_has_number(
+        "around 430,000 to 480,000 units",
+        "330,000"
+    ));
+    assert!(!excerpt_has_number("PSH 2.26 here", "2.2"));
+    assert!(excerpt_has_number("| 1-9 | $56/pc |", "1"));
+    assert!(excerpt_has_number("Toronto,Annual,802,1163,1096", "1163"));
+    assert!(!excerpt_has_number("total 1,163,000", "1,163"));
+    assert!(!excerpt_has_number("x", ""));
+}
+
+#[test]
+fn quote_rows_must_be_in_their_excerpt() {
+    use stellar_model::docgen::{parse_source_refs, quote_problems, source_tags};
+    assert_eq!(source_tags("[A-1] \"x\" / [B c] y"), vec!["A-1", "B"]);
+    let refs = parse_source_refs("A\ta.txt\nB\tb.txt + c.txt\n").unwrap();
+    assert!(parse_source_refs("A\ta.txt\nA\tb.txt").is_err());
+    let read = |f: &str| match f {
+        "a.txt" => Ok("needs 430,000 units".to_string()),
+        "c.txt" => Ok("costs $56".to_string()),
+        _ => Err(format!("{f}: missing")),
+    };
+    let ok = parse_allowlist("p\t430,000\tneeds 430,000 homes\tquote\t[A] q").unwrap();
+    assert_eq!(quote_problems(&ok, &refs, &read), Vec::<String>::new());
+    // Changing the number in template + allowlist together is now caught.
+    let bad = parse_allowlist("p\t330,000\tneeds 330,000 homes\tquote\t[A] q").unwrap();
+    assert_eq!(quote_problems(&bad, &refs, &read).len(), 1);
+    // No tag, unknown tag.
+    let none = parse_allowlist("p\t430,000\tneeds 430,000 homes\tquote\tsome page").unwrap();
+    assert_eq!(quote_problems(&none, &refs, &read).len(), 1);
+    let unk = parse_allowlist("p\t430,000\tneeds 430,000 homes\tquote\t[Z] q").unwrap();
+    assert_eq!(quote_problems(&unk, &refs, &read).len(), 2);
+    // A second mapped file can carry the number; a missing file is reported.
+    let two = parse_allowlist("p\t56\tcosts $56 each\tquote\t[B] q").unwrap();
+    let p = quote_problems(&two, &refs, &read);
+    assert_eq!(p.len(), 1, "{p:?}");
+    assert!(p[0].contains("b.txt: missing"));
+}
+
+#[test]
+fn unverified_rows_need_the_word_on_their_line() {
+    let allow = parse_allowlist("p\t250\tship ~250 km for\tunverified\tX").unwrap();
+    let r = lint("p", "ship ~250 km for $8 (unverified)", &allow, &[]);
+    assert_eq!(r.unmarked_unverified, Vec::<String>::new());
+    let r = lint("p", "ship ~250 km for $8", &allow, &[]);
+    assert_eq!(r.unmarked_unverified.len(), 1);
+    assert!(!r.is_clean());
+}

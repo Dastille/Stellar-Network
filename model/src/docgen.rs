@@ -245,10 +245,14 @@ pub enum Kind {
     /// An exact unit or calendar constant used in a stated formula
     /// (e.g. 365 days per year, 12 inches per foot).
     Unit,
+    /// A figure attributed to a source that has no committed excerpt (for
+    /// example a PDF that could not be re-read). The line it sits on must say
+    /// "unverified"; see [`LintReport::unmarked_unverified`].
+    Unverified,
 }
 
 /// One allowlist row: `doc<TAB>token<TAB>context<TAB>kind<TAB>source`, where
-/// kind is `quote`, `author`, `id`, `date` or `unit`.
+/// kind is `quote`, `author`, `id`, `date`, `unit` or `unverified`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Allow {
     /// Template name the row applies to (e.g. `paper`, `readme`, `claims`).
@@ -309,6 +313,7 @@ pub fn parse_allowlist(tsv: &str) -> Result<Vec<Allow>, DocError> {
             "id" => Kind::Id,
             "date" => Kind::Date,
             "unit" => Kind::Unit,
+            "unverified" => Kind::Unverified,
             _ => return Err(DocError::BadAllowlist(line.to_string())),
         };
         // The context must locate the token: it contains the token as a whole
@@ -336,13 +341,19 @@ pub struct LintReport {
     pub unused: Vec<String>,
     /// Allowlist rows whose token equals a model-derived value.
     pub shadows_model: Vec<String>,
+    /// Numbers covered by an `unverified` row on a line that does not say
+    /// "unverified".
+    pub unmarked_unverified: Vec<String>,
 }
 
 impl LintReport {
     /// `true` if no problem was found.
     #[must_use]
     pub fn is_clean(&self) -> bool {
-        self.unlisted.is_empty() && self.unused.is_empty() && self.shadows_model.is_empty()
+        self.unlisted.is_empty()
+            && self.unused.is_empty()
+            && self.shadows_model.is_empty()
+            && self.unmarked_unverified.is_empty()
     }
 }
 
@@ -380,6 +391,11 @@ pub fn lint(doc: &str, template: &str, allow: &[Allow], values: &[Value]) -> Lin
             if a.token == t.token && context_covers(&t.text, &a.context, t.at, t.token.len()) {
                 used[i] = true;
                 covered = true;
+                if a.kind == Kind::Unverified && !t.text.to_lowercase().contains("unverified") {
+                    report
+                        .unmarked_unverified
+                        .push(format!("{doc}:{}: `{}` in: {}", t.line, t.token, t.text));
+                }
             }
         }
         if !covered {
@@ -591,4 +607,131 @@ fn squash(s: &str) -> String {
 #[must_use]
 pub fn excerpt_contains(body: &str, needle: &str) -> bool {
     !needle.trim().is_empty() && squash(body).contains(&squash(needle))
+}
+
+/// `true` if `token` occurs in the excerpt `body` as a whole number: not part
+/// of a longer number (`430` does not match `430,000`, `2.2` does not match
+/// `2.26`). A hyphen may bound it (`1-9`, a quantity range). A comma on both
+/// sides is accepted as a CSV field separator (`,802,1163,`).
+#[must_use]
+pub fn excerpt_has_number(body: &str, token: &str) -> bool {
+    if token.is_empty() {
+        return false;
+    }
+    let hay = squash(body);
+    let mut from = 0;
+    while let Some(p) = hay[from..].find(token) {
+        let a = from + p;
+        let b = a + token.len();
+        let mut back = hay[..a].chars().rev();
+        let before = back.next();
+        let before2 = back.next();
+        let mut fwd = hay[b..].chars();
+        let after = fwd.next();
+        let after2 = fwd.next();
+        let digit = |c: Option<char>| c.is_some_and(|c| c.is_ascii_digit());
+        let csv = before == Some(',') && after == Some(',');
+        let left_ok = match before {
+            Some(c) if c.is_alphanumeric() || c == '_' => false,
+            Some('.' | ',') => csv || !digit(before2),
+            _ => true,
+        };
+        let right_ok = match after {
+            Some(c) if c.is_ascii_digit() => false,
+            Some('.' | ',') => csv || !digit(after2),
+            _ => true,
+        };
+        if left_ok && right_ok {
+            return true;
+        }
+        from = a + hay[a..].chars().next().map_or(1, char::len_utf8);
+    }
+    false
+}
+
+/// The reference tags of an allowlist `source` field: the text inside each
+/// `[...]` up to the first space (`[CMHC-2025] "..."` gives `CMHC-2025`).
+#[must_use]
+pub fn source_tags(source: &str) -> Vec<String> {
+    let mut tags = Vec::new();
+    let mut rest = source;
+    while let Some(open) = rest.find('[') {
+        let Some(len) = rest[open..].find(']') else {
+            break;
+        };
+        let inner = &rest[open + 1..open + len];
+        if let Some(tag) = inner.split_whitespace().next() {
+            tags.push(tag.to_string());
+        }
+        rest = &rest[open + len + 1..];
+    }
+    tags
+}
+
+/// Parse `source-refs.tsv`: `TAG<TAB>file.txt[ + file.txt ...]`, mapping a
+/// reference tag to the committed excerpt(s) in `model/sources/`.
+///
+/// # Errors
+/// [`DocError::BadAllowlist`] if a row lacks a tag or a file, or a tag repeats.
+pub fn parse_source_refs(tsv: &str) -> Result<Vec<(String, Vec<String>)>, DocError> {
+    let mut refs: Vec<(String, Vec<String>)> = Vec::new();
+    for line in tsv.lines() {
+        if line.trim().is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let f: Vec<&str> = line.split('\t').collect();
+        let files: Vec<String> = f
+            .get(1)
+            .map(|s| s.split(" + ").map(|x| x.trim().to_string()).collect())
+            .unwrap_or_default();
+        if f.len() != 2
+            || f[0].trim().is_empty()
+            || files.iter().any(String::is_empty)
+            || refs.iter().any(|(t, _)| t == f[0])
+        {
+            return Err(DocError::BadAllowlist(format!("source-refs: {line}")));
+        }
+        refs.push((f[0].to_string(), files));
+    }
+    Ok(refs)
+}
+
+/// Every `quote` row must cite at least one known tag, and its token must be
+/// in the body of an excerpt mapped to one of its tags. `excerpt` returns the
+/// body of a committed excerpt by file name. Returns one line per problem.
+pub fn quote_problems(
+    allow: &[Allow],
+    refs: &[(String, Vec<String>)],
+    excerpt: &dyn Fn(&str) -> Result<String, String>,
+) -> Vec<String> {
+    let mut problems = Vec::new();
+    for a in allow.iter().filter(|a| a.kind == Kind::Quote) {
+        let row = format!("{}: `{}` / `{}`", a.doc, a.token, a.context);
+        let tags = source_tags(&a.source);
+        if tags.is_empty() {
+            problems.push(format!("{row}: quote cites no [TAG]"));
+            continue;
+        }
+        let mut found = false;
+        for tag in &tags {
+            let Some((_, files)) = refs.iter().find(|(t, _)| t == tag) else {
+                problems.push(format!("{row}: [{tag}] has no excerpt in source-refs.tsv"));
+                continue;
+            };
+            for file in files {
+                match excerpt(file) {
+                    Ok(body) => found |= excerpt_has_number(&body, &a.token),
+                    Err(e) => problems.push(format!("{row}: {e}")),
+                }
+            }
+        }
+        if !found {
+            problems.push(format!(
+                "{row}: `{}` is not in the excerpt of {}",
+                a.token,
+                tags.join(", ")
+            ));
+        }
+    }
+    problems
 }

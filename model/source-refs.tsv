@@ -1,0 +1,12 @@
+# Reference tag (as cited in numbers-allowlist.tsv `quote` rows) -> committed excerpt(s) in model/sources/.
+# Checked by tests/sources.rs::every_quote_row_is_in_its_cited_excerpt: each quote token must occur, as a
+# whole number, in an excerpt mapped to one of the row's tags.
+# tag	file[ + file]
+Barbosa-2015	barbosa-2015.txt
+CRTC-2016-496	crtc-2016-496.txt
+CRTC-2026	crtc-ctmr-2026.txt
+NRCan-PV	nrcan-pv-potential.txt + nrcan-insolation.txt
+OEB	oeb-rates.txt
+OEB-NM	oeb-net-metering.txt
+Starlink-CA	starlink-ca.txt + starlink-ca-service-plans.txt
+Tecteg	tecteg-teg1-12611-6.0.txt
