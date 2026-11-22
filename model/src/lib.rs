@@ -287,6 +287,8 @@ pub const PAPER_TEMPLATE: &str = include_str!("../templates/whitepaper.md");
 pub const README_TEMPLATE: &str = include_str!("../templates/README.md");
 /// Template of `CLAIMS.md`.
 pub const CLAIMS_TEMPLATE: &str = include_str!("../templates/CLAIMS.md");
+/// Reference tag to committed excerpt file(s) (`model/source-refs.tsv`).
+pub const SOURCE_REFS: &str = include_str!("../source-refs.tsv");
 /// Claims rows rendered into the `CLAIMS.md` table (see [`claims`]).
 pub const CLAIMS_DATA: &str = include_str!("../claims.tsv");
 /// Allowlist of numbers in the templates that are not model output.

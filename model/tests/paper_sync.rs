@@ -87,6 +87,11 @@ fn every_template_number_is_generated_or_allowlisted() {
                 .into_iter()
                 .map(|s| format!("ALLOWLIST SHADOWS A MODEL VALUE {s}")),
         );
+        problems.extend(
+            r.unmarked_unverified
+                .into_iter()
+                .map(|s| format!("UNVERIFIED ROW ON A LINE NOT MARKED UNVERIFIED {s}")),
+        );
     }
     assert!(
         problems.is_empty(),

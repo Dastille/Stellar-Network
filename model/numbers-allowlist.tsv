@@ -4,6 +4,8 @@
 # kind: quote = direct quote of a cited source; author = Ashlynn's (or an earlier rewrite's) figure, quoted as such;
 #       id = identifier (standard, clause, regulation, section, SKU, version, row/list number, product label);
 #       date = date or year; unit = exact unit or calendar constant in a stated formula.
+# unverified = figure attributed to a source with no committed excerpt; its line must say "unverified".
+# A quote row must cite a [TAG] mapped in source-refs.tsv, and its token must occur in that excerpt (tests/sources.rs).
 # A quote/author row may not equal a model-derived value (the test fails), so derived numbers cannot be allowlisted.
 # doc	token	context	kind	source or reason
 paper	2026-10-18	: Ashlynn ([Dastille]( )) · 2026-10-18 · License: AGPL	date	date or year
