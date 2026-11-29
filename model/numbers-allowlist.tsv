@@ -32,10 +32,10 @@ paper	10	eeting at least the CRTC 50/10 Mbps objective 	quote	[CRTC-2016-496] "a
 paper	2016-496	 50/10 Mbps objective [CRTC-2016-496], (b) a staged 	id	CRTC decision number
 paper	02	and 02:44 EDT, but not	date	time of day (EDT, or UTC where marked Z)
 paper	44	and 02:44 EDT, but not in	date	time of day (EDT, or UTC where marked Z)
-paper	02	n an en-US-locale render at 02:44 EDT or in Cl	date	time of day (EDT, or UTC where marked Z)
-paper	44	n en-US-locale render at 02:44 EDT or in Cloud	date	time of day (EDT, or UTC where marked Z)
-paper	02	udy's independent render at 02:32 EDT, and it 	date	time of day (EDT, or UTC where marked Z)
-paper	32	's independent render at 02:32 EDT, and it doe	date	time of day (EDT, or UTC where marked Z)
+paper	02	n an en-US-locale render at 02:44 EDT or in an	date	time of day (EDT, or UTC where marked Z)
+paper	44	n en-US-locale render at 02:44 EDT or in an inde	date	time of day (EDT, or UTC where marked Z)
+paper	02	an independent render at 02:32 EDT, and it 	date	time of day (EDT, or UTC where marked Z)
+paper	32	 independent render at 02:32 EDT, and it doe	date	time of day (EDT, or UTC where marked Z)
 paper	2026-10-18	lify (`evidence/starlink-ca-2026-10-18.txt`) [Starlink	date	date or year
 paper	0	old).** The household pays $0. The paper alwa	unit	zero by the definition of free
 paper	1	 per contribution (example: 1 token per kWh s	author	Ashlynn v2.0 (commit e812700), quoted as her figure (example rate)
@@ -176,10 +176,10 @@ claims.tsv	02	present in en-CA renders at 02:10 and 02:44 ED	date	time of day (E
 claims.tsv	10	sent in en-CA renders at 02:10 and 02:44 EDT; 	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	02	 en-CA renders at 02:10 and 02:44 EDT; absent 	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	44	-CA renders at 02:10 and 02:44 EDT; absent in 	date	time of day (EDT, or UTC where marked Z)
-claims.tsv	02	bsent in an en-US render at 02:44 EDT and in C	date	time of day (EDT, or UTC where marked Z)
-claims.tsv	44	nt in an en-US render at 02:44 EDT and in Clou	date	time of day (EDT, or UTC where marked Z)
-claims.tsv	02	T and in Cloudy's render at 02:32 EDT; qualify	date	time of day (EDT, or UTC where marked Z)
-claims.tsv	32	nd in Cloudy's render at 02:32 EDT; qualifying	date	time of day (EDT, or UTC where marked Z)
+claims.tsv	02	bsent in an en-US render at 02:44 EDT and in an	date	time of day (EDT, or UTC where marked Z)
+claims.tsv	44	nt in an en-US render at 02:44 EDT and in an ind	date	time of day (EDT, or UTC where marked Z)
+claims.tsv	02	T and in an independent render at 02:32 EDT; qualify	date	time of day (EDT, or UTC where marked Z)
+claims.tsv	32	nd in an independent render at 02:32 EDT; qualifying	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	2026-10-18	ines: `evidence/starlink-ca-2026-10-18.txt`	date	date or year
 claims.tsv	160	Starlink serves 160+ countries, ter	quote	[Starlink-CA] "160+ countries, territories, and other markets"
 claims.tsv	160	160+ countries, ter	quote	[Starlink-CA] "160+ countries, territories, and other markets"
@@ -259,7 +259,7 @@ claims.tsv	44	CA; 2026-10-18 02:10 and 02:44 EDT; re-rendere	date	time of day (E
 claims.tsv	2026-10-19	 and 02:44 EDT; re-rendered 2026-10-19 09:28 and 09:32	date	date or year
 claims.tsv	09	EDT; re-rendered 2026-10-19 09:28 and 09:32 ED	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	09	ndered 2026-10-19 09:28 and 09:32 EDT); matche	date	time of day (EDT, or UTC where marked Z)
-claims.tsv	32	red 2026-10-19 09:28 and 09:32 EDT); matches C	date	time of day (EDT, or UTC where marked Z)
+claims.tsv	32	red 2026-10-19 09:28 and 09:32 EDT); matches an	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	100	 STARTING AT || Residential 100 Mbps and Reside	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	100	 /household-yr (Residential 100, select areas o	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	1	at 1M; hardware and 	author	Ashlynn v2.0 (commit e812700), quoted as her figure

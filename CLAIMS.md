@@ -17,8 +17,8 @@ Access date for every source: 2026-10-18 (America/New_York).
 
 | # | Claim | Source (URL + locator) or calculation | Status |
 | --- | --- | --- | --- |
-| 1 | Starlink Canada Residential 100 / 200 / Max = CA$75 / $115 / $150 per month; "SERVICE STARTING AT"; Residential 100 and 200 "only available in select areas" | https://www.starlink.com/ca/residential plan cards and https://www.starlink.com/ca/service-plans "Monthly service plans" (headless Chrome, en-CA; 2026-10-18 02:10 and 02:44 EDT; re-rendered 2026-10-19 09:28 and 09:32 EDT); matches Cloudy's logs | verified |
-| 2 | "No upfront hardware cost in select areas" | https://www.starlink.com/ca/residential hero text: present in en-CA renders at 02:10 and 02:44 EDT; absent in an en-US render at 02:44 EDT and in Cloudy's render at 02:32 EDT; qualifying areas not listed. Raw capture lines: `evidence/starlink-ca-2026-10-18.txt` | unverified (for any given household, because the page text varies by render) |
+| 1 | Starlink Canada Residential 100 / 200 / Max = CA$75 / $115 / $150 per month; "SERVICE STARTING AT"; Residential 100 and 200 "only available in select areas" | https://www.starlink.com/ca/residential plan cards and https://www.starlink.com/ca/service-plans "Monthly service plans" (headless Chrome, en-CA; 2026-10-18 02:10 and 02:44 EDT; re-rendered 2026-10-19 09:28 and 09:32 EDT); matches an independent audit's logs | verified |
+| 2 | "No upfront hardware cost in select areas" | https://www.starlink.com/ca/residential hero text: present in en-CA renders at 02:10 and 02:44 EDT; absent in an en-US render at 02:44 EDT and in an independent render at 02:32 EDT; qualifying areas not listed. Raw capture lines: `evidence/starlink-ca-2026-10-18.txt` | unverified (for any given household, because the page text varies by render) |
 | 3 | Starlink serves 160+ countries, territories and other markets | https://www.starlink.com/ca/residential | verified |
 | 4 | Free service only: at least $900/household-yr (Residential 100, select areas only); $900,000 / $90,000,000 / $900,000,000 for 1k / 100k / 1M households; Max-plan bound $1,800/household-yr, $1,800,000,000 at 1M; hardware and installation excluded | `model` K1–K9 | derived (service only; Residential 100 total is a floor) |
 | 5 | $499 kit price (v2.2 README) | not shown on the pages read | unverified (not used) |
@@ -49,6 +49,6 @@ Access date for every source: 2026-10-18 (America/New_York).
 
 ## Spot-checks (3)
 
-1. **Item 1, Starlink price.** Re-rendered https://www.starlink.com/ca/service-plans at 2026-10-18T06:10:49Z (02:10 EDT) and again at 06:44Z (02:44 EDT). The text reads "Residential - 100 Mbps CA$75 /mo · Residential - 200 Mbps CA$115 /mo · Residential - Max CA$150 /mo". **Pass**, and it agrees with Cloudy's log.
+1. **Item 1, Starlink price.** Re-rendered https://www.starlink.com/ca/service-plans at 2026-10-18T06:10:49Z (02:10 EDT) and again at 06:44Z (02:44 EDT). The text reads "Residential - 100 Mbps CA$75 /mo · Residential - 200 Mbps CA$115 /mo · Residential - Max CA$150 /mo". **Pass**, and it agrees with an independent audit's log.
 2. **Item 10, TEG datasheet.** The tecteg.com table reads "Match Load Output Watts (W) 14.6" and "Heat Flow Across the module Watts (W) ~365". 14.6/365 reproduces the model's row T1. **Pass.**
 3. **Item 15, hydroponics.** The Barbosa 2015 abstract reads "41 ± 6.1 kg/m2/y … 90,000 ± 11,000 kJ/kg/y", and §3 reads "supplemental artificial lighting at 15,000 ± 2100 kJ/kg/y". **Pass.**
