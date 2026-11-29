@@ -18,6 +18,6 @@ Access date for every source: 2026-10-18 (America/New_York).
 {{claims_table}}
 ## Spot-checks (3)
 
-1. **Item 1, Starlink price.** Re-rendered https://www.starlink.com/ca/service-plans at 2026-10-18T06:10:49Z (02:10 EDT) and again at 06:44Z (02:44 EDT). The text reads "Residential - 100 Mbps CA${{starlink.res100}} /mo · Residential - 200 Mbps CA${{starlink.res200}} /mo · Residential - Max CA${{starlink.max}} /mo". **Pass**, and it agrees with Cloudy's log.
+1. **Item 1, Starlink price.** Re-rendered https://www.starlink.com/ca/service-plans at 2026-10-18T06:10:49Z (02:10 EDT) and again at 06:44Z (02:44 EDT). The text reads "Residential - 100 Mbps CA${{starlink.res100}} /mo · Residential - 200 Mbps CA${{starlink.res200}} /mo · Residential - Max CA${{starlink.max}} /mo". **Pass**, and it agrees with an independent audit's log.
 2. **Item 10, TEG datasheet.** The tecteg.com table reads "Match Load Output Watts (W) {{teg.module_w}}" and "Heat Flow Across the module Watts (W) ~{{teg.heat_w}}". {{teg.module_w}}/{{teg.heat_w}} reproduces the model's row T1. **Pass.**
 3. **Item 15, hydroponics.** The Barbosa 2015 abstract reads "{{hydro.yield}} ± 6.1 kg/m2/y … {{hydro.energy}} ± 11,000 kJ/kg/y", and §3 reads "supplemental artificial lighting at {{hydro.light}} ± 2100 kJ/kg/y". **Pass.**

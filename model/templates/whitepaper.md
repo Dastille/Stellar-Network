@@ -12,7 +12,7 @@
 
 Deliver to a household, at no upfront cost to it, (a) broadband meeting at least the CRTC 50/10 Mbps objective [CRTC-2016-496], (b) a staged path to household energy self-supply, and (c) a long-term path to shelter and food. Every stage must be lawful, safe, and financed by someone the paper names.
 
-- **Kit.** A Starlink terminal and router, installed. The Canadian residential page showed "No upfront hardware cost in select areas" in our en-CA renders at {{starlink.accessed}} and 02:44 EDT, but not in an en-US-locale render at 02:44 EDT or in Cloudy's independent render at 02:32 EDT, and it does not say which areas qualify (`evidence/starlink-ca-2026-10-18.txt`) [Starlink-CA]. Whether a given household's hardware is free is therefore **unverified**. "Home Pro Install Included" appears only on the Residential Max plan [Starlink-CA].
+- **Kit.** A Starlink terminal and router, installed. The Canadian residential page showed "No upfront hardware cost in select areas" in our en-CA renders at {{starlink.accessed}} and 02:44 EDT, but not in an en-US-locale render at 02:44 EDT or in an independent render at 02:32 EDT, and it does not say which areas qualify (`evidence/starlink-ca-2026-10-18.txt`) [Starlink-CA]. Whether a given household's hardware is free is therefore **unverified**. "Home Pro Install Included" appears only on the Residential Max plan [Starlink-CA].
 - **Free (to household).** The household pays $0. The paper always names who pays instead: a funder, a partner or a public program.
 - **Expansion.** An optional module after the kit: PV, battery, TEG, methane, habitat or hydroponics.
 - **Token (her mechanism).** A unit earned per contribution (example: 1 token per kWh shared) and spent on expansions, with a burn rate of 5–15%, capped.

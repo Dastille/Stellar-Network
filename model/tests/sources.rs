@@ -98,7 +98,7 @@ fn every_committed_excerpt_is_used_and_well_formed() {
 
 #[test]
 fn every_quote_row_is_in_its_cited_excerpt() {
-    // Cloudy 2026-10-19 (mutation S05b): a `quote` row could change a sourced
+    // Audit 2026-10-19 (mutation S05b): a `quote` row could change a sourced
     // number together with the template and stay green. Now each quote token
     // must occur in the committed excerpt of one of the tags it cites.
     let allow = parse_allowlist(ALLOWLIST).expect("allowlist parses");
