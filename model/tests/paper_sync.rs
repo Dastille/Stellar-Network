@@ -92,6 +92,11 @@ fn every_template_number_is_generated_or_allowlisted() {
                 .into_iter()
                 .map(|s| format!("UNVERIFIED ROW ON A LINE NOT MARKED UNVERIFIED {s}")),
         );
+        problems.extend(
+            r.kind_mismatch
+                .into_iter()
+                .map(|s| format!("ALLOWLIST KIND DOES NOT FIT THE NUMBER {s}")),
+        );
     }
     assert!(
         problems.is_empty(),
