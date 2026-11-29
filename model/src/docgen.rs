@@ -344,6 +344,10 @@ pub struct LintReport {
     /// Numbers covered by an `unverified` row on a line that does not say
     /// "unverified".
     pub unmarked_unverified: Vec<String>,
+    /// Numbers covered by an `id`, `date` or `unit` row that do not have the
+    /// shape of that kind (see [`kind_problem`]): a quantity cannot enter the
+    /// paper labelled as an identifier, a date or a calendar constant.
+    pub kind_mismatch: Vec<String>,
 }
 
 impl LintReport {
@@ -354,6 +358,7 @@ impl LintReport {
             && self.unused.is_empty()
             && self.shadows_model.is_empty()
             && self.unmarked_unverified.is_empty()
+            && self.kind_mismatch.is_empty()
     }
 }
 
@@ -378,8 +383,90 @@ fn digits_only(s: &str) -> String {
         .collect()
 }
 
+/// Exact constants a `unit` row may carry (zero, 100%, and calendar or
+/// length constants used in stated formulas).
+pub const UNIT_CONSTANTS: [&str; 9] = ["0", "1", "7", "12", "24", "52", "60", "100", "365"];
+
+/// Unit symbols that turn a bare number into a measured quantity.
+const QUANTITY_UNITS: [&str; 30] = [
+    "W", "kW", "kWh", "kWp", "MW", "MWh", "GW", "GWh", "TWh", "Wh", "kWh(th)", "°C", "°F", "mm",
+    "cm", "m", "m²", "km", "ft", "sq", "kg", "lb", "lbs", "t", "h", "hr", "hrs", "yr", "years",
+    "kWh/yr",
+];
+
+/// Why a token covered by an `id`, `date` or `unit` row cannot be that kind,
+/// or `None` if its shape fits. `text` is the line and `at` the byte offset of
+/// `token` in it.
+///
+/// - Any of the three: the token may not be money (`$` or `¢` next to it,
+///   except the `unit` constant `$0`), a percentage (`%` after it, except the
+///   `unit` constant 100), or a measured quantity (a unit symbol such as
+///   `W`, `kWh`, `mm`, `yr` right after it).
+/// - `date`: a year 1800–2099, an ISO date `YYYY-MM-DD` / `YYYY-MM`, or a
+///   two-digit hour/minute/second next to a `:`.
+/// - `unit`: one of [`UNIT_CONSTANTS`].
+#[must_use]
+pub fn kind_problem(kind: Kind, token: &str, text: &str, at: usize) -> Option<String> {
+    if !matches!(kind, Kind::Id | Kind::Date | Kind::Unit) {
+        return None;
+    }
+    let (Some(head), Some(after_raw)) = (text.get(..at), text.get(at + token.len()..)) else {
+        return Some("not located at the given offset".into());
+    };
+    let before = head.trim_end_matches(' ');
+    let after = after_raw.strip_prefix(' ').unwrap_or(after_raw);
+    // `$0` is the definitional zero of "free"; it is the one money constant.
+    let zero = kind == Kind::Unit && token == "0";
+    if !zero && (before.ends_with('$') || after.starts_with('¢')) {
+        return Some("money".into());
+    }
+    if after.starts_with('%') && !(kind == Kind::Unit && token == "100") {
+        return Some("percentage".into());
+    }
+    let word: String = after
+        .chars()
+        .take_while(|c| !c.is_whitespace() && !matches!(c, ',' | ';' | '.' | ')' | '|' | '*'))
+        .collect();
+    if QUANTITY_UNITS.contains(&word.as_str()) {
+        return Some(format!("measured quantity (`{word}`)"));
+    }
+    match kind {
+        Kind::Date if !is_date_shape(token, text, at) => {
+            Some("not a year, ISO date or clock time".into())
+        }
+        Kind::Unit if !UNIT_CONSTANTS.contains(&token) => {
+            Some("not an exact unit or calendar constant".into())
+        }
+        _ => None,
+    }
+}
+
+fn is_date_shape(token: &str, text: &str, at: usize) -> bool {
+    let num = |s: &str| s.parse::<u32>().ok();
+    let parts: Vec<&str> = token.split('-').collect();
+    let year_ok = |y: &str| y.len() == 4 && num(y).is_some_and(|v| (1800..=2099).contains(&v));
+    match parts.as_slice() {
+        [y] if y.len() == 4 => year_ok(y),
+        [hm] if hm.len() == 2 => {
+            let prev = text.get(..at).and_then(|h| h.chars().next_back());
+            let next = text.get(at + token.len()..).and_then(|t| t.chars().next());
+            num(hm).is_some_and(|v| v <= 59) && (prev == Some(':') || next == Some(':'))
+        }
+        [y, m] => year_ok(y) && m.len() == 2 && num(m).is_some_and(|v| (1..=12).contains(&v)),
+        [y, m, d] => {
+            year_ok(y)
+                && m.len() == 2
+                && d.len() == 2
+                && num(m).is_some_and(|v| (1..=12).contains(&v))
+                && num(d).is_some_and(|v| (1..=31).contains(&v))
+        }
+        _ => false,
+    }
+}
+
 /// Check every numeric token of `template` (named `doc`) against `allow`, and
-/// check that no quote/author row restates a derived model value.
+/// check that no allowlist row (other than a `unit` constant) restates a
+/// derived model value.
 #[must_use]
 pub fn lint(doc: &str, template: &str, allow: &[Allow], values: &[Value]) -> LintReport {
     let rows: Vec<&Allow> = allow.iter().filter(|a| a.doc == doc).collect();
@@ -391,6 +478,12 @@ pub fn lint(doc: &str, template: &str, allow: &[Allow], values: &[Value]) -> Lin
             if a.token == t.token && context_covers(&t.text, &a.context, t.at, t.token.len()) {
                 used[i] = true;
                 covered = true;
+                if let Some(why) = kind_problem(a.kind, &t.token, &t.text, t.at) {
+                    report.kind_mismatch.push(format!(
+                        "{doc}:{}: `{}` allowlisted as {:?} but is {why}: {}",
+                        t.line, t.token, a.kind, t.text
+                    ));
+                }
                 if a.kind == Kind::Unverified && !t.text.to_lowercase().contains("unverified") {
                     report
                         .unmarked_unverified
@@ -416,8 +509,7 @@ pub fn lint(doc: &str, template: &str, allow: &[Allow], values: &[Value]) -> Lin
                 .unused
                 .push(format!("{doc}: `{}` / `{}`", a.token, a.context));
         }
-        if matches!(a.kind, Kind::Quote | Kind::Author) && derived.contains(&digits_only(&a.token))
-        {
+        if a.kind != Kind::Unit && derived.contains(&digits_only(&a.token)) {
             report
                 .shadows_model
                 .push(format!("{doc}: `{}` / `{}`", a.token, a.context));

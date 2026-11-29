@@ -1,7 +1,7 @@
 //! Unit tests of the template renderer and number lint.
 use stellar_model::docgen::{
     claims_table, excerpt_body, excerpt_contains, grouped, lint, numeric_tokens, parse_allowlist,
-    parse_claims, render, Cmp, DocError, Status, Value,
+    parse_claims, render, Cmp, DocError, Kind, Status, Value,
 };
 
 fn vals() -> Vec<Value> {
@@ -217,4 +217,55 @@ fn unverified_rows_need_the_word_on_their_line() {
     let r = lint("p", "ship ~250 km for $8", &allow, &[]);
     assert_eq!(r.unmarked_unverified.len(), 1);
     assert!(!r.is_clean());
+}
+
+#[test]
+fn id_date_unit_rows_cannot_carry_a_quantity() {
+    use stellar_model::docgen::kind_problem;
+    // A new cost or power figure cannot enter labelled as an identifier.
+    let allow = parse_allowlist("p\t45,000\tEach unit costs $45,000 today\tid\tX").unwrap();
+    let r = lint("p", "Each unit costs $45,000 today", &allow, &[]);
+    assert_eq!(r.kind_mismatch.len(), 1, "{r:?}");
+    assert!(!r.is_clean());
+    let allow = parse_allowlist("p\t500\tA stove TEG gives 500 W of power\tid\tX").unwrap();
+    let r = lint("p", "A stove TEG gives 500 W of power", &allow, &[]);
+    assert_eq!(r.kind_mismatch.len(), 1, "{r:?}");
+    // A derived value restated as a date is neither date-shaped nor allowed to shadow.
+    let allow = parse_allowlist("p\t5,815\tyields 5,815 kWh/yr\tdate\tX").unwrap();
+    let r = lint("p", "yields 5,815 kWh/yr", &allow, &vals());
+    assert_eq!(r.kind_mismatch.len(), 1, "{r:?}");
+    assert_eq!(r.shadows_model.len(), 1, "{r:?}");
+    // Real identifiers, dates and constants pass.
+    assert_eq!(
+        kind_problem(Kind::Id, "9.23.10.1", "Table 9.23.10.1 row", 6),
+        None
+    );
+    assert_eq!(
+        kind_problem(Kind::Id, "100", "Residential 100 Mbps", 12),
+        None
+    );
+    assert_eq!(
+        kind_problem(Kind::Date, "2025-11-01", "from 2025-11-01 on", 5),
+        None
+    );
+    assert_eq!(
+        kind_problem(Kind::Date, "2035", "starts to 2035 to", 10),
+        None
+    );
+    assert_eq!(kind_problem(Kind::Date, "44", "at 02:44 EDT", 6), None);
+    assert_eq!(kind_problem(Kind::Unit, "365", "PSH × 365 × PR", 6), None);
+    assert_eq!(
+        kind_problem(Kind::Unit, "100", "assumes 100% capture", 8),
+        None
+    );
+    // Wrong shapes fail.
+    assert!(kind_problem(Kind::Date, "71.7", "in 71.7 to 114.6", 3).is_some());
+    assert!(kind_problem(Kind::Date, "44", "about 44 homes", 6).is_some());
+    assert!(kind_problem(Kind::Unit, "50", "times 50 each", 6).is_some());
+    assert!(kind_problem(Kind::Id, "30", "cut 30% of cost", 4).is_some());
+    assert!(kind_problem(Kind::Id, "12", "at 12¢ each", 3).is_some());
+    // An offset that does not locate the token is reported, not a panic.
+    assert!(kind_problem(Kind::Id, "12", "é12", 1).is_some());
+    // quote/author/unverified rows are not shape-checked here.
+    assert_eq!(kind_problem(Kind::Quote, "500", "gives 500 W", 6), None);
 }

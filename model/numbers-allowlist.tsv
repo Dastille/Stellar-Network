@@ -6,7 +6,9 @@
 #       date = date or year; unit = exact unit or calendar constant in a stated formula.
 # unverified = figure attributed to a source with no committed excerpt; its line must say "unverified".
 # A quote row must cite a [TAG] mapped in source-refs.tsv, and its token must occur in that excerpt (tests/sources.rs).
-# A quote/author row may not equal a model-derived value (the test fails), so derived numbers cannot be allowlisted.
+# No row other than a unit constant may equal a model-derived value (the test fails), so derived numbers cannot be allowlisted.
+# id, date and unit rows may not read as money ($, ¢; unit $0 excepted), a percentage (%) or a measured quantity (W, kWh, mm, yr, ...);
+# a date row is a year 1800-2099, an ISO date or a clock hh:mm part; a unit row is one of 0 1 7 12 24 52 60 100 365.
 # doc	token	context	kind	source or reason
 paper	2026-10-18	: Ashlynn ([Dastille]( )) · 2026-10-18 · License: AGPL	date	date or year
 paper	3.0	 2026-10-18 · License: AGPL-3.0*	id	licence version (AGPL-3.0)
