@@ -3,7 +3,7 @@
 
 A self-sufficiency path from a free Starlink kit to habitat and food (Ashlynn, 2025).
 
-**The vision (Ashlynn's v2.0, kept as the thesis):**
+**The vision (the author's v2.0, kept as the thesis):**
 1. A **free, fully installed Starlink kit** for rural and self-sufficiency-seeking households worldwide.
 2. Households **earn tokens** by sharing energy, data and compute.
 3. Tokens pay for expansions: 400 W solar, used EV batteries, **TEGs** with heat storage, **methane backup**.

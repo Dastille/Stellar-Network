@@ -247,7 +247,7 @@ pub fn hydro(lb_per_week: f64) -> Result<Hydro, ModelError> {
 }
 
 // --------------------------------------------------------------------------
-// Ashlynn's figures (inputs to the checks; not sourced facts)
+// The author's figures (inputs to the checks; not sourced facts)
 // --------------------------------------------------------------------------
 
 /// Household counts for the free-service cost: her 1,000-user beta, 100K+
@@ -703,7 +703,7 @@ fn service_values() -> Result<Vec<Value>, ModelError> {
     Ok(v)
 }
 
-/// Ashlynn's figures used as model inputs (unsourced unless stated).
+/// The author's figures used as model inputs (unsourced unless stated).
 fn her_inputs() -> Vec<Value> {
     vec![
         input("her.households_beta", grouped(HOUSEHOLDS[0], 0)),

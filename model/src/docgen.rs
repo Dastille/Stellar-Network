@@ -236,7 +236,7 @@ pub fn numeric_tokens(template: &str) -> Vec<NumToken> {
 pub enum Kind {
     /// A direct quote of a number from a cited source; `source` names it.
     Quote,
-    /// Ashlynn's own figure from an earlier version, quoted as hers.
+    /// The author's own figure from an earlier version, quoted as hers.
     Author,
     /// An identifier: standard, regulation, section, SKU, version, list item.
     Id,

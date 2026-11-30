@@ -1,7 +1,7 @@
 # Numbers in model/templates/ that are NOT model output. Every other number in a template must be a
 # {{placeholder}} rendered by the model. Checked by tests/paper_sync.rs::every_template_number_is_generated_or_allowlisted.
 # A row covers exactly one occurrence: the token at the position where `context` (text on the same line, around the token) matches. A second copy of the token needs its own row.
-# kind: quote = direct quote of a cited source; author = Ashlynn's (or an earlier rewrite's) figure, quoted as such;
+# kind: quote = direct quote of a cited source; author = the author's (or an earlier rewrite's) figure, quoted as such;
 #       id = identifier (standard, clause, regulation, section, SKU, version, row/list number, product label);
 #       date = date or year; unit = exact unit or calendar constant in a stated formula.
 # unverified = figure attributed to a source with no committed excerpt; its line must say "unverified".
@@ -18,11 +18,11 @@ paper	2026	as broadband coverage [CRTC-2026], against the C	date	date or year
 paper	50	C-2026], against the CRTC's 50/10 Mbps objecti	quote	[CRTC-2016-496] "at least 50 megabits per second (Mbps) download and 10 Mbps upload"
 paper	10	026], against the CRTC's 50/10 Mbps objective 	quote	[CRTC-2016-496] "at least 50 megabits per second (Mbps) download and 10 Mbps upload"
 paper	2016-496	 50/10 Mbps objective [CRTC-2016-496], which leaves 	id	CRTC decision number
-paper	10	W solar, a used 10 kWh EV battery,	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	200	-class habitat modules** of 200–500 sq ft and *	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	500	ss habitat modules** of 200–500 sq ft and **hyd	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	10	W solar, a used 10 kWh EV battery,	author	Author v2.0 (commit e812700), quoted as her figure
+paper	200	-class habitat modules** of 200–500 sq ft and *	author	Author v2.0 (commit e812700), quoted as her figure
+paper	500	ss habitat modules** of 200–500 sq ft and **hyd	author	Author v2.0 (commit e812700), quoted as her figure
 paper	2015	onics energy model [Barbosa-2015]. **Results.** 	date	date or year
-paper	1	household-year, or $ /yr at 1M households (K1	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	1	household-year, or $ /yr at 1M households (K1	author	Author v2.0 (commit e812700), quoted as her figure
 paper	46-308	the token, CSA Staff Notice 46-308 says tokens dis	id	CSA Staff Notice number
 paper	46-308	ding could change that [CSA-46-308]. All of her id	id	CSA Staff Notice number
 paper	3	her ideas are kept. Section 3 states which ar	id	cross-reference number
@@ -38,9 +38,9 @@ paper	02	an independent render at 02:32 EDT, and it 	date	time of day (EDT, or U
 paper	32	 independent render at 02:32 EDT, and it doe	date	time of day (EDT, or UTC where marked Z)
 paper	2026-10-18	lify (`evidence/starlink-ca-2026-10-18.txt`) [Starlink	date	date or year
 paper	0	old).** The household pays $0. The paper alwa	unit	zero by the definition of free
-paper	1	 per contribution (example: 1 token per kWh s	author	Ashlynn v2.0 (commit e812700), quoted as her figure (example rate)
-paper	5	nsions, with a burn rate of 5–15%, capped.	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	15	ions, with a burn rate of 5–15%, capped.	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	1	 per contribution (example: 1 token per kWh s	author	Author v2.0 (commit e812700), quoted as her figure (example rate)
+paper	5	nsions, with a burn rate of 5–15%, capped.	author	Author v2.0 (commit e812700), quoted as her figure
+paper	15	ions, with a burn rate of 5–15%, capped.	author	Author v2.0 (commit e812700), quoted as her figure
 paper	3	cations are used in section 3. A *goal* is ke	id	cross-reference number
 paper	2	## 2. Five-step requ	id	section heading number
 paper	5	ant or public fund (section 5) |	id	cross-reference number
@@ -54,20 +54,20 @@ paper	1	; areas not listed (section 1). Pro install i	id	cross-reference number
 paper	13	stment of money" (situation 13); a finite supp	id	cross-reference number
 paper	9	tation of profit (situation 9); trading on pl	id	cross-reference number
 paper	46-308	s to resale for profit [CSA-46-308] | **Probably n	id	CSA Staff Notice number
-paper	50	| Save $50–100/month | A	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	100	| Save $50–100/month | A	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	50	| Save $50–100/month | A	author	Author v2.0 (commit e812700), quoted as her figure
+paper	100	| Save $50–100/month | A	author	Author v2.0 (commit e812700), quoted as her figure
 paper	160	| Global reach | 160+ markets [Starl	quote	[Starlink-CA] "160+ countries, territories, and other markets"
 paper	4	## 4. Derivations (g	id	section heading number
 paper	100	December). This assumes 100% capture, so it	unit	ideal-collector assumption (all incident energy captured)
 paper	2015	) [Barbosa-2015].	date	date or year
 paper	1	- **Tariff:** OEB Tier 1 at	id	tariff tier name (Tier 1)
-paper	200	kWh/day load and the $200/month household	author	Ashlynn v1/v2, quoted as her figure (unsourced)
+paper	200	kWh/day load and the $200/month household	author	Author v1/v2, quoted as her figure (unsourced)
 paper	1	the Ontario Tier-1 commodity price	id	tariff tier name (Tier 1)
 paper	499	- **Hardware price.** The $499 Starlink kit pr	author	v2.2 README rewrite figure (not hers); not used
 paper	5	## 5. Implementation	id	section heading number
-paper	100	- **Growth.** 100K+ households ($	author	Ashlynn v2.0 (commit e812700), quoted as her figure (growth phase)
-paper	1	X/xAI network benefits at "$1B+ from 1M users	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	1	work benefits at "$1B+ from 1M users"; that f	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	100	- **Growth.** 100K+ households ($	author	Author v2.0 (commit e812700), quoted as her figure (growth phase)
+paper	1	X/xAI network benefits at "$1B+ from 1M users	author	Author v2.0 (commit e812700), quoted as her figure
+paper	1	work benefits at "$1B+ from 1M users"; that f	author	Author v2.0 (commit e812700), quoted as her figure
 paper	6	## 6. Token: what CS	id	section heading number
 paper	46-308	oken: what CSA Staff Notice 46-308 says	id	CSA Staff Notice number
 paper	1	ether an offering involves (1) an investment 	id	CSA test element number
@@ -126,15 +126,15 @@ paper	2026-10-18	es in `evidence/starlink-ca-2026-10-18.txt`.	date	date or year
 paper	12611-6.0	- [Tecteg] TEG1-12611-6.0 product data.	id	Tecteg product model number
 paper	2026	ed or demoted by the August 2026 rewrites):**	date	date or year
 paper	46-308	- token status under CSA 46-308 (section 6)	id	CSA Staff Notice number
-paper	50	- "$50–100/month savin	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	100	- "$50–100/month savings" 	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	50	- "$50–100/month savin	author	Author v2.0 (commit e812700), quoted as her figure
+paper	100	- "$50–100/month savings" 	author	Author v2.0 (commit e812700), quoted as her figure
 paper	2	n avoids red tape" (section 2)	id	cross-reference number
-paper	1	- "$1B+" network bene	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-paper	200	- $200/month household	author	Ashlynn v1/v2, quoted as her figure (unsourced)
-paper	1.5	- 1.5M households lac	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced, replaced)
-paper	20	- 20–30% emissions c	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
-paper	30	- 20–30% emissions cut	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
-paper	600	- $600/yr family savin	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
+paper	1	- "$1B+" network bene	author	Author v2.0 (commit e812700), quoted as her figure
+paper	200	- $200/month household	author	Author v1/v2, quoted as her figure (unsourced)
+paper	1.5	- 1.5M households lac	author	Author v2.0 (commit e812700), quoted as her figure (unsourced, replaced)
+paper	20	- 20–30% emissions c	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
+paper	30	- 20–30% emissions cut	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
+paper	600	- $600/yr family savin	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
 readme	2025	 habitat and food (Ashlynn, 2025).	date	date or year
 readme	1	1. A **free, full	id	numbered-list item
 readme	2	2. Households **e	id	numbered-list item
@@ -183,8 +183,8 @@ claims.tsv	32	nd in an independent render at 02:32 EDT; qualifying	date	time of 
 claims.tsv	2026-10-18	ines: `evidence/starlink-ca-2026-10-18.txt`	date	date or year
 claims.tsv	160	Starlink serves 160+ countries, ter	quote	[Starlink-CA] "160+ countries, territories, and other markets"
 claims.tsv	160	160+ countries, ter	quote	[Starlink-CA] "160+ countries, territories, and other markets"
-claims.tsv	1	for 1k / 100k / 1M ho	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-claims.tsv	100	for 1k / 100k / 1M household	author	Ashlynn v2.0 (commit e812700), quoted as her figure (household scale)
+claims.tsv	1	for 1k / 100k / 1M ho	author	Author v2.0 (commit e812700), quoted as her figure
+claims.tsv	100	for 1k / 100k / 1M household	author	Author v2.0 (commit e812700), quoted as her figure (household scale)
 claims.tsv	499	$499 kit price (v2.2	author	v2.2 README rewrite figure (not hers); not used
 claims.tsv	802	tario,Toronto,Annual/Annuel,802, , || Ontario/O	quote	[NRCan-PV] municip_potentiel-potential.csv Toronto row (vertical-tilt column), quoted as an evidence needle
 claims.tsv	53	o,Toronto,December/Décembre,53, , || Ontario/O	quote	[NRCan-PV] municip_potentiel-potential.csv Toronto row (vertical-tilt column), quoted as an evidence needle
@@ -208,9 +208,9 @@ claims.tsv	11,000	± 11,000 kJ/kg/y || supp	quote	[Barbosa-2015] reported standa
 claims.tsv	2100	± 2100 kJ/kg/y || assu	quote	[Barbosa-2015] reported standard deviation
 claims.tsv	24	 2100 kJ/kg/y || assuming a 24-h photoperiod |	quote	[Barbosa-2015] "assuming a 24-h photoperiod"
 claims.tsv	1	¢ Ontario Tier 1 price; `model`	id	tariff tier name (Tier 1)
-claims.tsv	200	v1/v2 "households spending $200/month on basics	author	Ashlynn v1/v2, quoted as her figure (unsourced)
-claims.tsv	600	v2.0 "save $ –100/month", "$600/year"	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
-claims.tsv	1.5	v2.0 "1.5M households lac	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced, replaced)
+claims.tsv	200	v1/v2 "households spending $200/month on basics	author	Author v1/v2, quoted as her figure (unsourced)
+claims.tsv	600	v2.0 "save $ –100/month", "$600/year"	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
+claims.tsv	1.5	v2.0 "1.5M households lac	author	Author v2.0 (commit e812700), quoted as her figure (unsourced, replaced)
 claims.tsv	2026	no source; CRTC CTMR 2026 executive summa	date	date or year
 claims.tsv	96	xecutive summary: more than 96% have USO-level	quote	[CRTC-2026] "More than 96% of Canadians have access to USO-level Internet"
 claims.tsv	80	ral broadband coverage over 80%	quote	[CRTC-2026] "over 80% of the population in rural Canada"
@@ -233,22 +233,22 @@ claims.tsv	1	mples of situations", items 1, 9 and 13, and 	id	cross-reference nu
 claims.tsv	9	es of situations", items 1, 9 and 13, and the	id	cross-reference number
 claims.tsv	13	situations", items 1, 9 and 13, and the sectio	id	cross-reference number
 claims.tsv	0.8	 power draw (v2.2 front-end 0.8 kWh/day)	author	v2.2 front-end figure (not hers); not used
-claims.tsv	1	v2.0 "$1B+ from 1M users	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-claims.tsv	1	v2.0 "$1B+ from 1M users"; "Green	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-claims.tsv	20	om 1M users"; "Green impact 20–30%"	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
-claims.tsv	30	1M users"; "Green impact 20–30%"	author	Ashlynn v2.0 (commit e812700), quoted as her figure (unsourced)
+claims.tsv	1	v2.0 "$1B+ from 1M users	author	Author v2.0 (commit e812700), quoted as her figure
+claims.tsv	1	v2.0 "$1B+ from 1M users"; "Green	author	Author v2.0 (commit e812700), quoted as her figure
+claims.tsv	20	om 1M users"; "Green impact 20–30%"	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
+claims.tsv	30	1M users"; "Green impact 20–30%"	author	Author v2.0 (commit e812700), quoted as her figure (unsourced)
 claims.tsv	0	 || credits are reduced to $0	quote	[OEB-NM] "credits are reduced to $0"
 paper	6	s under CSA 46-308 (section 6)	id	section cross-reference
-claims.tsv	100	v2.0 "save $ –100/month", "$600/y	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+claims.tsv	100	v2.0 "save $ –100/month", "$600/y	author	Author v2.0 (commit e812700), quoted as her figure
 paper	100	 cheapest plan, Residential 100, is "only avail	id	Starlink plan name (Residential 100 / 200)
-paper	1	ousehold-year, or $ B/yr at 1M households (K3	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	1	ousehold-year, or $ B/yr at 1M households (K3	author	Author v2.0 (commit e812700), quoted as her figure
 paper	100	d-yr (K1 floor, Residential 100 in select areas	id	Starlink plan name (Residential 100 / 200)
 paper	100	at" prices, and Residential 100 and 200 are "on	id	Starlink plan name (Residential 100 / 200)
 paper	200	es, and Residential 100 and 200 are "only avail	id	Starlink plan name (Residential 100 / 200)
-paper	1	unteer installers. Reaching 1M+ ($ –$ /yr ser	author	Ashlynn v2.0 (commit e812700), quoted as her figure
-readme	1	year, or **$ ** per year at 1M households. Th	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+paper	1	unteer installers. Reaching 1M+ ($ –$ /yr ser	author	Author v2.0 (commit e812700), quoted as her figure
+readme	1	year, or **$ ** per year at 1M households. Th	author	Author v2.0 (commit e812700), quoted as her figure
 readme	100	arting at", and Residential 100 is "only availa	id	Starlink plan name (Residential 100 / 200)
-readme	1	ear, or **$ B** per year at 1M households. Ha	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+readme	1	ear, or **$ B** per year at 1M households. Ha	author	Author v2.0 (commit e812700), quoted as her figure
 claims.tsv	100	E STARTING AT"; Residential 100 and 200 "only a	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	200	NG AT"; Residential 100 and 200 "only available	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	2026-10-18	s" (headless Chrome, en-CA; 2026-10-18 02:10 and 02:44	date	date or year
@@ -262,7 +262,7 @@ claims.tsv	09	ndered 2026-10-19 09:28 and 09:32 EDT); matche	date	time of day (E
 claims.tsv	32	red 2026-10-19 09:28 and 09:32 EDT); matches an	date	time of day (EDT, or UTC where marked Z)
 claims.tsv	100	 STARTING AT || Residential 100 Mbps and Reside	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	100	 /household-yr (Residential 100, select areas o	id	Starlink plan name (Residential 100 / 200)
-claims.tsv	1	at 1M; hardware and 	author	Ashlynn v2.0 (commit e812700), quoted as her figure
+claims.tsv	1	at 1M; hardware and 	author	Author v2.0 (commit e812700), quoted as her figure
 claims.tsv	100	; service only; Residential 100 total is a floo	id	Starlink plan name (Residential 100 / 200)
 claims.tsv	28	; re-rendered 2026-10-19 09:28 and 09:32 EDT);	date	time of day (EDT)
 claims.tsv	200	al 100 Mbps and Residential 200 Mbps plans are 	id	Starlink plan name (Residential 200)
