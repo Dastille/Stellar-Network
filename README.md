@@ -28,7 +28,7 @@ A 400 W panel at ~1.2 kWh/day is ~36 kWh/month. At $0.14 that is about **$5**. I
 
 - Kit BOM v2.2 (token and TEG removed from the working model)
 - Whitepaper v2.1 left in place as the prior sketch
-- Concept art in-repo (`grok_image_*.jpg`) — mood, not engineering
+- Concept art in-repo (`concept-art-*.jpg`) — mood, not engineering
 
 ## Contribute
 
