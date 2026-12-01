@@ -33,7 +33,7 @@ cargo run -q -p stellar-model -- --write    # re-renders the whitepaper, README 
 ## Status
 
 - Whitepaper v3.0 (restored vision, sourced, with limitations)
-- Concept art (`grok_image_*.jpg`) conveys mood, not engineering
+- Concept art (`concept-art-*.jpg`) conveys mood, not engineering
 - Edit `model/templates/`, not the rendered files
 
 License: [AGPL-3.0](LICENSE)
