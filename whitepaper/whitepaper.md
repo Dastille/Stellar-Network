@@ -26,7 +26,7 @@ This is an independent proposal. It is not affiliated with, endorsed by, or spon
 - **Guardian software**: Optimize usage, adjust token supply, and flag fraud over the same link. This is a *design requirement*, not a deployed product.
 - **Token system**: Earn by sharing energy/data/compute (e.g. 1 token/kWh). Spend with a burn rate of 5–15%, **capped** so supply cannot be drained. Example household saving: ~$50/month once solar + connectivity replace retail rates.
 
-Repo concept images (`grok_image_*.jpg`) stand in for an onboarding guide and habitat sketch. They are not engineering drawings.
+Repo concept images (`concept-art-*.jpg`) stand in for an onboarding guide and habitat sketch. They are not engineering drawings.
 
 ## Economic and Social Impact (illustrative)
 
